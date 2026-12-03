@@ -114,13 +114,14 @@ function initGis(cb) {
         else if (!S.user && cb) cb();
       }
     });
+    S.gisReady = true;
     cb && S.token && cb();
   };
   wait();
 }
 function renderGisButton(el) {
   const go = () => {
-    if (!window.google || !google.accounts || !google.accounts.id) return setTimeout(go, 100);
+    if (!S.gisReady) return setTimeout(go, 100); // първо initialize(), после бутонът
     google.accounts.id.renderButton(el, { theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', locale: 'bg' });
   };
   go();
@@ -130,7 +131,7 @@ function relogin() {
     S.onLogin = () => { closeModal(); resolve(); };
     const box = modal(`<h3>Влезте отново</h3><p class="muted">Входът ви е изтекъл. Отговорите ви са запазени на това устройство.</p><div id="gbtn2"></div>`);
     renderGisButton($('#gbtn2', box));
-    try { google.accounts.id.prompt(); } catch (e) {}
+    try { if (S.gisReady) google.accounts.id.prompt(); } catch (e) {}
   });
 }
 function logout() {

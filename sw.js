@@ -1,5 +1,5 @@
 // Кешира само файловете на приложението. Данните (тестове, отговори) никога не се кешират.
-const CACHE = 'tests-v1';
+const CACHE = 'tests-v2';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
